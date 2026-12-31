@@ -38,7 +38,7 @@ main{max-width:680px;margin:0 auto;padding:16px}
 .warn.r{border-color:var(--urg)}
 .fp{width:100%;padding:16px;border:2px dashed var(--acc);border-radius:12px;background:var(--accs);color:var(--ink);font:inherit;font-weight:600;margin:0 0 12px}
 .fp.done{border-style:solid}
-ul{padding-left:20px;margin:6px 0}li{margin:3px 0}.ar{display:block;color:var(--mute);margin-top:2px}.brand{display:flex;align-items:center;gap:12px}.logo{height:56px;width:auto;flex:none;display:block}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1)}}:root[data-theme="dark"] .logo{filter:brightness(0) invert(1)}#printArea{display:none}@media print{body>*:not(#printArea){display:none!important}body::before{display:none}#printArea{display:block;background:#fff;color:#111;font:14px/1.5 system-ui,Arial,sans-serif}#printArea h1{font-size:20px;margin:0 0 4px}#printArea h2{font-size:16px;margin:16px 0 6px}#printArea .box{border:1px solid #999;border-radius:8px;padding:10px 12px;margin:8px 0}#printArea li{margin:6px 0}}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}.ar{display:block;color:var(--mute);margin-top:2px}ul[dir="rtl"],.ar ul{padding-left:0;padding-right:20px}.brand{display:flex;align-items:center;gap:12px}.logo{height:56px;width:auto;flex:none;display:block}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:brightness(0) invert(1)}}:root[data-theme="dark"] .logo{filter:brightness(0) invert(1)}#printArea{display:none}@media print{body>*:not(#printArea){display:none!important}body::before{display:none}#printArea{display:block;background:#fff;color:#111;font:14px/1.5 system-ui,Arial,sans-serif}#printArea h1{font-size:20px;margin:0 0 4px}#printArea h2{font-size:16px;margin:16px 0 6px}#printArea .box{border:1px solid #999;border-radius:8px;padding:10px 12px;margin:8px 0}#printArea li{margin:6px 0}#printArea .pg{page-break-after:always;break-after:page}#printArea .pg:last-child{page-break-after:auto}#printArea .ar{direction:rtl;text-align:right}}
 .pts{font-variant-numeric:tabular-nums;font-weight:700;display:inline-block;min-width:30px}
 small,.note{color:var(--mute);font-size:13px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;z-index:20}
@@ -87,7 +87,7 @@ COL.onSnapshot(snap=>{const arr=[];snap.docs.forEach(d=>{const c=clean(d.data(),
 if(snap.metadata.fromCache&&!arr.length)return;
 if(!snap.metadata.fromCache)clearTimeout(tm);
 applyRows(arr,!snap.metadata.fromCache&&canWrite)},e=>{clearTimeout(tm);SYNC="Shared results are not available right now; showing what is saved on this device.";COL=null;canClear=true;refreshDash()})}
-const D0=()=>({name:"",dob:"",phone:"",c1:false,c2:false,c3:false,method:"",fp:false,witness:"",slip:false,sms:false,sex:"",lynch:false,bmi:"0",schisto:false,iron:false,bismuth:false,blood:false,black:false,bowel:false,pain:false,tene:false,wl:false,anaemia:false,mass:false,fast:"n",smoke:"n",prec:false,famh:false,ibd:false,nsaidi:false,chole:false,t2d:false,rpm:false,fiber:false,salty:false,fat:false,coffee:false,inact:false,alc:false,pest:false});
+const D0=()=>({name:"",dob:"",phone:"",c1:false,c2:false,c3:false,method:"",fp:false,witness:"",slip:false,sms:false,sex:"",lynch:false,bmi:"0",schisto:false,iron:false,bismuth:false,blood:false,black:false,bowel:false,pain:false,tene:false,wl:false,anaemia:false,fast:"n",smoke:"n",prec:false,famh:false,ibd:false,nsaidi:false,chole:false,t2d:false,rpm:false,fiber:false,salty:false,fat:false,coffee:false,inact:false,alc:false,pest:false});
 let S={step:0,tab:"a",d:D0()};
 const steps=["Consent","Patient & history","Lifestyle","Symptoms","Result"];
 const C={high:["Higher risk","--high"],mod:["Moderate risk","--mod"],low:["Lower risk","--low"]};
@@ -99,6 +99,7 @@ const INP=(k,t,type="text")=>`<label class="fld">${t}<input data-k="${k}" type="
 function v0(){const d=S.d;return `<div class="stats"><div><b>42.4%</b>of CRC patients in an Egyptian multicentre cohort were 49 or younger</div><div><b>31.8%</b>of early-onset patients had metastasis at diagnosis</div><div><b>2.3%</b>of patients aged 45+ had been referred for screening</div></div>
 <div class="card">${INP("name","Patient full name")}${INP("dob","Date of birth","date")}<p id="agel" class="note"></p>${INP("phone","Phone number","tel")}</div>
 <div class="card"><h3>Informed consent</h3><p class="note">Explain verbally in plain language (Arabic or English) and obtain written consent.</p>
+<button class="btn ghost" id="pcons" style="width:100%;margin:0 0 10px">Print informed consent · طباعة نموذج الموافقة المستنيرة</button>
 ${T("c1","Purpose explained","Risk assessment, counselling and referral to the NCI according to the risk score.")}
 ${T("c2","Data collected explained","Name, date of birth and phone number, and possible research use of risk scores.")}
 ${T("c3","Right to withdraw explained","Patient can withdraw at any time, subject to legal record-keeping.")}
@@ -111,7 +112,7 @@ ${vR()}
 <div class="card"><h3>Other history</h3>${T("lynch","Lynch syndrome or FAP in the family","Known hereditary colorectal cancer syndrome.")}${T("schisto","Past schistosomiasis","Regional factor considered for Egypt.")}</div>
 <div class="card"><h3>Current medicines</h3><p class="note">Used to avoid misreading symptoms.</p>${T("iron","Iron (e.g. ferrous sulphate)","Can turn stools black.")}${T("bismuth","Bismuth or activated charcoal","Can turn stools black.")}</div>`}
 function v2(){return `<div class="card"><h3>Current warning symptoms</h3><p class="note">Ask about the last 3 months.</p>
-${T("blood","Blood in stool or on paper","Bright red blood is a red flag even if haemorrhoids are suspected.")}${T("black","Black or tarry stools")}${T("wl","Unintentional weight loss")}${T("anaemia","Anaemia, pallor or unexplained fatigue")}${T("mass","Abdominal or rectal mass")}
+${T("blood","Blood in stool or on paper","Bright red blood is a red flag even if haemorrhoids are suspected.")}${T("black","Black or tarry stools")}${T("wl","Unintentional weight loss")}${T("anaemia","Anaemia, pallor or unexplained fatigue")}
 ${T("bowel","Change in bowel habit for over 3 weeks")}${T("pain","Persistent abdominal pain or bloating")}${T("tene","Feeling of incomplete emptying or straining")}</div>`}
 const RF=[["Medical and family history",[["prec","Precancerous colonic lesions",8.57,"Polyps or adenoma found before."],["famh","First-degree family history of CRC",8.25,"Parent, sibling or child."],["ibd","Inflammatory bowel disease (IBD)",7.07,"Ulcerative colitis or Crohn’s disease."],["nsaidi","Irregular use of NSAIDs",4.97],["chole","Cholecystectomy",3.74,"Gallbladder removed."],["t2d","Type 2 diabetes (T2DM)",2.71]]],["Dietary",[["rpm","High red and processed meat intake",4.97],["fiber","Low fiber intake",3.98],["salty","High salty or spicy food intake",3.04],["fat","High animal-fat intake",2.73]]],["Personal lifestyle",[["coffee","Coffee use",6.95],["inact","Physical inactivity",5.69],["alc","Alcohol and/or beer use",4.92]]],["Environmental",[["pest","Pesticide use",8]]]];
 const PT=or=>Math.round(or);
@@ -120,30 +121,29 @@ function v3(){return `<div class="card"><h3>Diet and lifestyle</h3>
 ${SEL("fast","Fast food and preserved foods",[["n","Under 3 times a week"],["y","3 or more times a week"]])}
 ${SEL("smoke","Smoking",[["n","Never"],["y","Cigarettes or shisha, current or former"]])}</div>`}
 
-const WT={prec:7,famh:8,ibd:5,chole:3,nsaidi:3,t2d:2,pest:2,rpm:3,fiber:3,inact:4,alc:4,salty:2,fat:0,coffee:0};
-const MAJ=["famh","prec","ibd"],MINR=["nsaidi","chole","t2d"],LIFE=["rpm","fiber","salty","inact","alc","pest"];
+const WT={prec:4,famh:4,ibd:4,chole:3,nsaidi:3,t2d:2,pest:2,rpm:3,fiber:3,inact:4,alc:4,salty:2,fat:0,coffee:0};
+const MAJ=["famh","prec","ibd"],OTH=["inact","alc","rpm","fiber","nsaidi","chole","salty","pest","t2d"];
 const LAB={};RF.forEach(([g,a])=>a.forEach(([k,t])=>{LAB[k]=t}));
-function score(){const d=S.d,a=age(),r=[],n=[],flags=[];let p=0,c=0,op=0,rs=0;
-const add=(v,t,o)=>{p+=v;if(o)op+=v;r.push([v,t])};
-MAJ.forEach(k=>{if(d[k]){add(WT[k],LAB[k]);c++}});
-MINR.forEach(k=>{if(d[k])add(WT[k],LAB[k],true)});
-LIFE.forEach(k=>{if(d[k])add(WT[k],LAB[k],true)});
-if(d.bmi==="30")add(2,"BMI 30 or higher",true);
-if(d.smoke==="y")add(2,"Smoking (cigarettes or shisha)",true);
+function score(){const d=S.d,a=age(),r=[],n=[],flags=[];let p=0,op=0,sy=0;
+const add=(v,t)=>{p+=v;r.push([v,t])},oth=(v,t)=>{op+=v;r.push([v,t])};
+MAJ.forEach(k=>{if(d[k])add(WT[k],LAB[k])});
+if(d.lynch){add(4,"Lynch syndrome or FAP in the family");n.push("Lynch syndrome or FAP in the family: consider referral for genetic counselling.")}
+OTH.forEach(k=>{if(d[k])oth(WT[k],LAB[k])});
+if(d.bmi==="30")oth(2,"BMI 30 or higher");
+if(d.smoke==="y")oth(2,"Smoking (cigarettes or shisha)");
 const U=[["fat","animal-fat intake"],["coffee","coffee use"],["schisto","past schistosomiasis"]].filter(([k])=>d[k]).map(x=>x[1]);
 if(d.fast==="y")U.push("fast and preserved foods");
 if(U.length)n.push("Recorded but not counted toward the score: "+U.join(", ")+".");
-[["blood",9,"Blood in stool"],["wl",8,"Weight loss"],["anaemia",4,"Anaemia or pallor"]].forEach(([k,v,t])=>{if(d[k]){add(v,t+" (red flag)");c++;rs++;flags.push(t)}});
-if(d.mass){c++;rs++;flags.push("Abdominal or rectal mass")}
-if(d.black){if(d.iron||d.bismuth)n.push("Black stools reported, but the patient takes iron or bismuth, so this is not scored. Re-check after the course ends; refer if stools are tarry, foul-smelling, or persist after stopping.");else{c++;rs++;flags.push("Black stools")}}
-if(d.pain)add(1,"Persistent abdominal pain",true);
-if(d.bowel)add(3,"Bowel habit change",true);
-if(d.tene)n.push("Incomplete emptying or straining recorded but not scored (no adjusted estimate available).");
+[["blood","Blood in stool"],["wl","Weight loss"],["anaemia","Anaemia or pallor"]].forEach(([k,t])=>{if(d[k]){add(5,t+" (red flag)");flags.push(t);sy++}});
+if(d.black){if(d.iron||d.bismuth)n.push("Black stools reported, but the patient takes iron or bismuth, so this is not scored. Re-check after the course ends; refer if stools are tarry, foul-smelling, or persist after stopping.");else{add(5,"Black stools (red flag)");flags.push("Black stools");sy++}}
+if(d.bowel){add(3,"Bowel habit change");sy++}
+if(d.pain){add(1,"Persistent abdominal pain");sy++}
+if(d.tene){n.push("Incomplete emptying or straining recorded but not scored (no adjusted estimate available).");sy++}
 if(a!==null&&a>=50)n.push("Age 50 or over: also served; counselling covers FIT or colonoscopy advice.");
-if(d.lynch){c++;n.push("Lynch syndrome or FAP in the family: consider referral for genetic counselling.")}
-const rp=op-(d.pain?1:0)-(d.bowel?3:0),sy=(d.blood?1:0)+(d.wl?1:0)+(d.anaemia?1:0)+(d.mass?1:0)+(d.black&&!d.iron&&!d.bismuth?1:0)+(d.bowel?1:0)+(d.pain?1:0)+(d.tene?1:0);
-const cat=(c>=3||(rp>=5&&(sy>=1||d.famh)))?"high":(c===2||rs>=1||op>=5)?"mod":"low";
-return {p,cat,r,n,flags,a,up:false,cnt:c}}
+p+=Math.min(op,10);
+if(op>=5&&(sy>=1||d.famh))p+=6;
+const cat=p>=11?"high":p>=5?"mod":"low";
+return {p,cat,r,n,flags,a,up:false,cnt:sy}}
 function advice(d){const t=[];const A=(c,e,a)=>{if(c)t.push([e,a])};
 A(d.prec||d.famh||d.ibd||d.lynch,"Keep regular follow-up with your doctor and do not skip any advised colonoscopy or check-up.","داوم على المتابعة مع الطبيب ولا تتخلَّ عن أي منظار أو فحص موصى به.");
 A(d.pest,"Wash and peel produce well, and wear gloves and a mask when handling pesticides.","اغسل الخضروات والفاكهة جيدًا وقشّرها، وارتدِ قفازات وكمامة عند التعامل مع المبيدات.");
@@ -173,24 +173,68 @@ return `<div class="card">${LOGO?`<img class="logo" alt="Wadood" src="${LOGO}" s
 <div>Risk category · درجة الخطورة: Higher · مرتفعة</div>
 <p class="note">Please attend the NCI for a check-up. · برجاء التوجه إلى المعهد القومي للأورام لإجراء فحص.</p></div>
 <div class="card"><h3>Referral steps</h3>${T("slip","Printed referral slip given to the patient")}${T("sms","Separate consent given for a reminder SMS","The message will not mention cancer.")}</div>`}
+const CA={high:"خطر مرتفع",mod:"خطر متوسط",low:"خطر منخفض"};
+const FAR={"Blood in stool":"دم في البراز","Weight loss":"نقص الوزن","Anaemia or pallor":"أنيميا أو شحوب","Black stools":"براز أسود"};
+function decisionAr(R){const a=R.a,c=R.cat;
+if(c==="low")return `<b>خطر منخفض:</b> نصائح لنمط الحياة وإرشاد مع ورقة نصائح. ${a===null?"للأعمار من 20 إلى 49: التوعية بالأعراض التحذيرية المبكرة وعوامل الخطر المرتبطة بنمط الحياة. لمن هم 50 عامًا فأكثر: نصائح حول اختبار الدم الخفي في البراز (FIT) أو المنظار.":a>=50?"لمن هم 50 عامًا فأكثر: نصائح حول اختبار الدم الخفي في البراز (FIT) أو المنظار.":"للأعمار من 20 إلى 49: التوعية بالأعراض التحذيرية المبكرة وعوامل الخطر المرتبطة بنمط الحياة."}`;
+if(c==="mod")return `<b>خطر متوسط:</b> الإرشاد وورقة النصائح نفسها، ثم الاتفاق مع الصيدلي على الخطوة التالية. متابعة دقيقة لمدة 6 أشهر يوثّقها الصيدلي في سجل المريض، مع مراجعة أبكر إذا تغيّرت الأعراض. إعادة التقييم بعد 6 أشهر: إذا استمرت النتيجة نفسها تتم الإحالة إلى المعهد القومي للأورام، وإذا تحسّنت فيُعاد التصنيف إلى خطر منخفض مع إعادة التقييم كل 12 شهرًا.`;
+return `<b>خطر مرتفع:</b> إحالة إلى المعهد القومي للأورام مع إيصال إحالة مطبوع. يمكن إرسال رسالة نصية تذكيرية اختيارية بعد موافقة منفصلة، ولا تذكر الرسالة كلمة السرطان. تتم متابعة حضور الزيارة.`}
 function printBody(R){const d=S.d,dt=new Date().toLocaleDateString("en-GB"),lab=C[R.cat][0];
-const adv=advice(d).map(([e,a])=>`<li>${e}<div dir="rtl" lang="ar" style="color:#444">${a}</div></li>`).join("");
-const slip=R.cat==="high"?`<h2>Referral slip · إحالة طبية</h2><div class="box"><div>Refer to · الجهة: National Cancer Institute (NCI) · المعهد القومي للأورام</div><div>Date · التاريخ: ${dt}</div><div>Patient · المريض: ${esc(d.name||"—")}${d.phone?" · "+esc(d.phone):""}</div><div>Risk category · درجة الخطورة: Higher · مرتفعة</div><p>Please attend the NCI for a check-up. · برجاء التوجه إلى المعهد القومي للأورام لإجراء فحص.</p></div>`:"";
-return `${LOGO?`<img src="${LOGO}" alt="Wadood" style="height:60px;display:block;margin:0 0 8px">`:""}<h1>CRC Risk Check</h1><div>Date: ${dt} · Patient: ${esc(d.name||"—")}${d.phone?" · "+esc(d.phone):""}</div><div class="box"><b>${lab}</b>${R.flags.length?" · Red flags: "+esc(R.flags.join(", ")):""}<p>${decision(R)}</p></div><h2>Advice sheet · ورقة النصائح</h2><ul>${adv}</ul>${slip}`}
-function printDoc(R){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CRC Risk Check – Result</title><style>@page{size:A4;margin:16mm}body{font:14px/1.5 system-ui,"Segoe UI",Arial,sans-serif;color:#111}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px}.box{border:1px solid #999;border-radius:8px;padding:10px 12px;margin:8px 0}li{margin:6px 0}</style></head><body>${printBody(R)}<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`}
+const pt=`${esc(d.name||"—")}${d.phone?" · "+esc(d.phone):""}`;
+const li=i=>advice(d).map(x=>`<li>${x[i]}</li>`).join("");
+const logo=LOGO?`<img src="${LOGO}" alt="Wadood" style="height:60px;width:auto;display:block;margin:0 0 8px">`:"";
+const fl=R.flags.length?" · Red flags: "+esc(R.flags.join(", ")):"",flAr=R.flags.length?" · أعراض تحذيرية: "+R.flags.map(f=>FAR[f]||f).join("، "):"";
+const slipEn=R.cat==="high"?`<h2>Referral slip</h2><div class="box"><div>Refer to: National Cancer Institute (NCI)</div><div>Date: ${dt}</div><div>Patient: ${pt}</div><div>Risk category: Higher</div><p>Please attend the NCI for a check-up.</p></div>`:"";
+const slipAr=R.cat==="high"?`<h2>إحالة طبية</h2><div class="box"><div>الجهة المحوّل إليها: المعهد القومي للأورام</div><div>التاريخ: ${dt}</div><div>المريض: ${pt}</div><div>درجة الخطورة: مرتفعة</div><p>برجاء التوجه إلى المعهد القومي للأورام لإجراء فحص.</p></div>`:"";
+return `<div class="pg">${logo}<h1>CRC Risk Check · Advice sheet</h1><div>Date: ${dt} · Patient: ${pt}</div><div class="box"><b>${lab}</b>${fl}<p>${decision(R)}</p></div><h2>Lifestyle advice</h2><ul>${li(0)}</ul>${slipEn}</div><div class="pg ar" dir="rtl" lang="ar">${logo}<h1>فحص خطر سرطان القولون والمستقيم · ورقة النصائح</h1><div>التاريخ: ${dt} · المريض: ${pt}</div><div class="box"><b>${CA[R.cat]}</b>${flAr}<p>${decisionAr(R)}</p></div><h2>نصائح لنمط الحياة</h2><ul>${li(1)}</ul>${slipAr}</div>`}
+function printDoc(R){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>CRC Risk Check – Result</title><style>@page{size:A4;margin:16mm}body{font:14px/1.5 system-ui,"Segoe UI",Arial,sans-serif;color:#111}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px}.box{border:1px solid #999;border-radius:8px;padding:10px 12px;margin:8px 0}li{margin:6px 0}.pg{page-break-after:always;break-after:page}.pg:last-child{page-break-after:auto}.ar{direction:rtl;text-align:right}</style></head><body>${printBody(R)}<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`}
 async function doPrint(){const R=score();
 if(typeof claude==="undefined"){let pa=$("#printArea");if(!pa){pa=document.createElement("div");pa.id="printArea";document.body.appendChild(pa)}pa.innerHTML=printBody(R);window.print();return}
 let dl=null;try{dl=await claude.use("downloads")}catch(e){}
 if(!dl){toast("Printing is not available in this view. Use Export → PDF in the artifact menu.");return}
 try{await dl.save({filename:"crc-risk-result-"+new Date().toISOString().slice(0,10)+".html",data:printDoc(R)});toast("Open the saved file to print it")}catch(e){if(!e||e.code!=="declined")toast("The print file could not be saved")}}
+const CONS_CSS=`@page{size:A4;margin:13mm}.cons{font:12px/1.45 system-ui,"Segoe UI",Arial,sans-serif;color:#111;background:#fff}.cons h1{font-size:16px!important;margin:4px 0 1px!important}.cons h2{font-size:12px!important;margin:8px 0 2px!important}.cons p{margin:2px 0}.cons ul{margin:2px 0 2px 18px!important;padding:0}.cons li{margin:1px 0!important}.cons .hd{display:flex;align-items:center;gap:10px;border-bottom:2px solid #1a3a8f;padding-bottom:5px;margin-bottom:4px}.cons .hd img{height:50px;width:auto}.cons .pg{page-break-after:always;break-after:page;box-sizing:border-box;width:100%}.cons .pg:last-child{page-break-after:auto}.cons .ar{direction:rtl;text-align:right;unicode-bidi:embed;font-size:13px;font-family:"Segoe UI",Tahoma,Arial,sans-serif}.cons .ar ul{margin:2px 18px 2px 0!important}.cons .ln{display:inline-block;border-bottom:1px solid #000;min-width:130px;height:12px;margin:0 4px}.cons .row{margin:7px 0}.cons .box{border:1px solid #999;border-radius:4px;padding:6px 8px;margin:6px 0}`;
+function consentBody(){const d=S.d,fill=v=>v?`<b>${esc(v)}</b>`:`<span class="ln"></span>`;
+const hd=(t,u)=>`<div class="hd">${LOGO?`<img src="${LOGO}" alt="Wadood">`:""}<div><h1>${t}</h1><div>${u}</div></div></div>`;
+const en=`<div class="pg">${hd("Informed Consent Form","Wadood · CRC Risk Check: pharmacist-led early detection of colorectal cancer (Egypt pilot)")}
+<h2>1. Why you are being invited</h2><p>You are invited to take part in a free colorectal (bowel) cancer risk check delivered by a pharmacist. The service helps people, especially adults aged 20–49, recognise warning symptoms and risk factors early and refers those who need it for further assessment. You may take part whether or not you have symptoms.</p>
+<h2>2. What will happen</h2><ul><li>The pharmacist will ask about your health, family history, lifestyle and any current symptoms, and enter your answers into a tablet app (about 10 minutes).</li><li>The app gives a risk level: lower, moderate or higher. It is a guide, not a diagnosis, and it cannot tell you whether you have cancer.</li><li>Lower risk: lifestyle advice and an advice sheet. Moderate risk: advice, monitoring by the pharmacist for 6 months and a repeat assessment. Higher risk: referral to the National Cancer Institute (NCI) with a printed referral slip.</li><li>If you agree, we may send a reminder text message. The message will not mention cancer.</li><li>Your attendance at the referred site may be recorded (from the site or from you) to check that referrals work.</li></ul>
+<h2>3. Information collected and how it is used</h2><p>We record your name, date of birth, phone number, your answers and your risk level. Your name, phone number and date of birth are used only for your care and follow-up and are not part of research data. Anonymous results (age, risk level, warning symptoms and referral outcome) may be used to learn how common risk factors are in Egypt and to improve the service. Data is stored securely, only authorised pharmacists and project staff can see it, and it is handled under Egypt’s Personal Data Protection Law No. 151 of 2020. If a fingerprint is used, it only records your consent and is kept apart from your health data.</p>
+<h2>4. Possible risks and discomforts</h2><p>Some questions may feel personal. The result may cause worry, or may falsely reassure you: this check does not replace a doctor’s assessment. If you have symptoms, see a doctor whatever your result.</p>
+<h2>5. Benefits, cost and payment</h2><p>You receive free personalised advice and earlier referral if needed. You may not benefit directly. There is no cost to you and no payment for taking part.</p>
+<h2>6. Your choices</h2><p>Taking part is voluntary. You may skip any question, decline, or withdraw at any time without any effect on your care. If you withdraw, we will delete or restrict your identifiable data as the law permits (some records must be kept by law). Data already made anonymous for research cannot be taken back.</p>
+<h2>7. Questions</h2><p>Pharmacist / investigator: <span class="ln"></span> Phone: <span class="ln"></span></p><p>Ethics committee: <span class="ln"></span> Approval no.: <span class="ln"></span> Version date: <span class="ln"></span></p>
+<div class="box"><b>Consent.</b> I have read this information (or it was read to me) in a language I understand, I have had the chance to ask questions, and I agree to take part. I understand that taking part is voluntary.<div class="row">&#9744; I agree to receive reminder text messages on my phone (optional). Phone: ${fill(d.phone)}</div>
+<div class="row">Participant name: ${fill(d.name)} Date of birth: ${fill(d.dob)}</div><div class="row">Signature / fingerprint: <span class="ln"></span> Date: <span class="ln" style="min-width:90px"></span></div>
+<div class="row">Witness (second staff member, required if fingerprint): <span class="ln"></span> Signature: <span class="ln"></span></div><div class="row">Pharmacist who explained this form: <span class="ln"></span> Signature: <span class="ln"></span> Date: <span class="ln" style="min-width:90px"></span></div></div>
+<p>A copy of this form is given to the participant.</p></div>`;
+const ar=`<div class="pg ar" dir="rtl" lang="ar">${hd("نموذج الموافقة المستنيرة","ودود · فحص خطر سرطان القولون والمستقيم: الكشف المبكر بقيادة الصيدلي (مرحلة تجريبية في مصر)")}
+<h2>1. سبب دعوتك</h2><p>ندعوك للمشاركة في فحص مجاني لتقييم خطر الإصابة بسرطان القولون والمستقيم يقدّمه صيدلي. تهدف الخدمة إلى مساعدة الأشخاص، وخاصةً البالغين من سن 20 إلى 49 عامًا، على التعرّف المبكر على الأعراض التحذيرية وعوامل الخطر، وإحالة من يحتاج إلى تقييم إضافي. يمكنك المشاركة سواء كانت لديك أعراض أم لا.</p>
+<h2>2. ما الذي سيحدث</h2><ul><li>سيسألك الصيدلي عن حالتك الصحية وتاريخ العائلة ونمط الحياة وأي أعراض حالية، ويُدخل إجاباتك في تطبيق على جهاز لوحي (نحو 10 دقائق).</li><li>يحدّد التطبيق مستوى الخطر: منخفض أو متوسط أو مرتفع. وهو إرشاد وليس تشخيصًا، ولا يمكنه أن يخبرك إن كنت مصابًا بالسرطان.</li><li>الخطر المنخفض: نصائح لنمط الحياة مع ورقة إرشادية. الخطر المتوسط: نصائح ومتابعة من الصيدلي لمدة 6 أشهر ثم إعادة التقييم. الخطر المرتفع: إحالة إلى المعهد القومي للأورام مع إيصال إحالة مطبوع.</li><li>إذا وافقت، قد نرسل لك رسالة نصية تذكيرية، ولن تذكر الرسالة كلمة السرطان.</li><li>قد يُسجَّل حضورك إلى الجهة المحال إليها (من الجهة أو منك) للتأكد من نجاح الإحالات.</li></ul>
+<h2>3. البيانات التي نجمعها وكيف نستخدمها</h2><p>نسجّل اسمك وتاريخ ميلادك ورقم هاتفك وإجاباتك ومستوى الخطر. تُستخدم هذه البيانات الشخصية لرعايتك ومتابعتك فقط ولا تدخل ضمن بيانات البحث. وقد تُستخدم النتائج بدون أسماء (العمر ومستوى الخطر والأعراض التحذيرية ونتيجة الإحالة) لمعرفة مدى انتشار عوامل الخطر في مصر ولتحسين الخدمة. تُحفظ البيانات بأمان ولا يطّلع عليها إلا الصيادلة المصرّح لهم وفريق المشروع، وتُعالَج وفق قانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020. وإذا استُخدمت البصمة فهي لتوثيق موافقتك فقط وتُحفظ بمعزل عن بياناتك الصحية.</p>
+<h2>4. المخاطر والمضايقات المحتملة</h2><p>قد تبدو بعض الأسئلة شخصية. وقد تسبب النتيجة قلقًا، أو طمأنة غير دقيقة؛ فهذا الفحص لا يغني عن تقييم الطبيب. وإذا كانت لديك أعراض فراجع الطبيب مهما كانت نتيجتك.</p>
+<h2>5. الفوائد والتكلفة والمقابل</h2><p>تحصل على نصائح مجانية تناسب حالتك وعلى إحالة أبكر عند الحاجة، وقد لا تعود عليك فائدة مباشرة. لا توجد أي تكلفة عليك ولا مقابل مادي للمشاركة.</p>
+<h2>6. اختياراتك</h2><p>المشاركة اختيارية تمامًا. يمكنك تخطّي أي سؤال أو رفض المشاركة أو الانسحاب في أي وقت دون أي تأثير على رعايتك. وعند الانسحاب سنحذف بياناتك التعريفية أو نقيّد استخدامها بالقدر الذي يسمح به القانون (يوجب القانون الاحتفاظ ببعض السجلات). أما البيانات التي أُزيلت عنها الهوية لأغراض البحث فلا يمكن سحبها.</p>
+<h2>7. للاستفسار</h2><p>الصيدلي / الباحث: <span class="ln"></span> الهاتف: <span class="ln"></span></p><p>لجنة الأخلاقيات: <span class="ln"></span> رقم الموافقة: <span class="ln"></span> تاريخ الإصدار: <span class="ln"></span></p>
+<div class="box"><b>الموافقة.</b> قرأتُ هذه المعلومات (أو قُرئت عليّ) بلغة أفهمها، وأتيحت لي فرصة السؤال، وأوافق على المشاركة. وأفهم أن مشاركتي اختيارية.<div class="row">&#9744; أوافق على استلام رسائل نصية تذكيرية على هاتفي (اختياري). رقم الهاتف: ${fill(d.phone)}</div>
+<div class="row">اسم المشارك: ${fill(d.name)} تاريخ الميلاد: ${fill(d.dob)}</div><div class="row">التوقيع / البصمة: <span class="ln"></span> التاريخ: <span class="ln" style="min-width:90px"></span></div>
+<div class="row">الشاهد (موظف ثانٍ، مطلوب عند استخدام البصمة): <span class="ln"></span> التوقيع: <span class="ln"></span></div><div class="row">الصيدلي الذي شرح النموذج: <span class="ln"></span> التوقيع: <span class="ln"></span> التاريخ: <span class="ln" style="min-width:90px"></span></div></div>
+<p>تُسلَّم نسخة من هذا النموذج إلى المشارك.</p></div>`;
+return en+ar}
+function consentDoc(){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Informed Consent – Wadood CRC Risk Check</title><style>body{margin:0}${CONS_CSS}</style></head><body><div class="cons">${consentBody()}</div><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>`}
+async function doPrintConsent(){
+if(typeof claude==="undefined"){let pa=$("#printArea");if(!pa){pa=document.createElement("div");pa.id="printArea";document.body.appendChild(pa)}pa.innerHTML=`<style>${CONS_CSS}</style><div class="cons">${consentBody()}</div>`;window.print();return}
+let dl=null;try{dl=await claude.use("downloads")}catch(e){}
+if(!dl){toast("Printing is not available in this view. Use Export → PDF in the artifact menu.");return}
+try{await dl.save({filename:"informed-consent-wadood-crc.html",data:consentDoc()});toast("Open the saved file to print it")}catch(e){if(!e||e.code!=="declined")toast("The consent file could not be saved")}}
 function v4(){const R=score(),d=S.d,[lab,cv]=C[R.cat];
 return `<div class="card"><span class="badge" style="color:var(${cv});border:2px solid var(${cv})">${lab}</span>
 <p class="note">${R.a===null?"Age not given":"Age "+R.a} · this result guides the next step; it is not a diagnosis.</p>
 <p>${decision(R)}</p>${R.flags.length?`<p class="note">Red-flag symptoms recorded: ${R.flags.join(", ")}.</p>`:""}</div>
 ${R.n.map(x=>`<div class="warn">${x}</div>`).join("")}
 <div class="card"><h3>Factors considered</h3>${R.r.length?`<ul>${R.r.map(([v,t])=>`<li>${t}</li>`).join("")}</ul>`:"<p>No risk factors or symptoms were recorded.</p>"}</div>
-<div class="card"><h3>What to do · ورقة النصائح</h3><ul>${advice(d).map(([e,ar])=>`<li>${e}<span class="ar" dir="rtl" lang="ar">${ar}</span></li>`).join("")}</ul>
-<p class="note">Give the patient this advice sheet. Counsel patient-centred: explain the score, involve the patient in decisions, and confirm they know the next step.</p></div>
+<div class="card"><div class="tabs"><button id="lg-en" class="${S.lg==="ar"?"":"on"}">English</button><button id="lg-ar" class="${S.lg==="ar"?"on":""}">العربية</button></div>
+${S.lg==="ar"?`<div dir="rtl" lang="ar" style="text-align:right"><h3>ورقة النصائح</h3><p>${decisionAr(R)}</p><ul dir="rtl">${advice(d).map(x=>`<li>${x[1]}</li>`).join("")}</ul></div>`:`<h3>What to do · advice sheet</h3><ul>${advice(d).map(x=>`<li>${x[0]}</li>`).join("")}</ul><p class="note">Give the patient this advice sheet. Counsel patient-centred: explain the result, involve the patient in decisions, and confirm they know the next step.</p>`}</div>
 ${R.cat==="high"?slipCard():""}
 <div class="nav"><button class="btn ghost" id="bk">Edit</button><button class="btn ghost" id="prt">Print</button><button class="btn" id="save">Save result and new patient</button></div>`}
 
@@ -228,6 +272,8 @@ else if(b.id==="bk"){S.step--;render();scrollTo(0,0)}
 else if(b.id==="fpb"){S.d.fp=true;render()}
 else if(b.id==="save"){const R=score();const id=newId();const x={id,ts:Date.now(),sync:false,ref:R.cat==="high",mod0:R.cat==="mod",ra:"pending",fu:"pending",slip:S.d.slip,sms:S.d.sms,a:R.a,cat:R.cat,p:R.p,red:R.flags.length>0,conf:R.n.some(m=>m.startsWith("Black stools reported"))};E.push(x);persist();S={step:0,tab:"a",d:D0()};render();scrollTo(0,0);toast("Saved as "+id);saveEntry(x).then(ok=>{if(COL||SHEET){toast(ok?"Saved as "+id+" and shared":"Saved as "+id+" on this device only")}refreshDash()})}
 else if(b.id==="prt"){doPrint()}
+else if(b.id==="lg-en"||b.id==="lg-ar"){S.lg=b.id==="lg-ar"?"ar":"en";render()}
+else if(b.id==="pcons"){doPrintConsent()}
 else if(b.id==="pcb"){const v=(($("#pc")||{}).value||"").trim();if(v){PASS=v;try{localStorage.setItem("crc-pass",v)}catch(e){}SYNC="Connecting…";render();pull()}}
 else if(b.id==="clr"){if(!S.cc){S.cc=true;render()}else{S.cc=false;clearAll()}}});
 document.addEventListener("change",e=>{const t=e.target.dataset||{};const id=t.fu||t.ra;if(!id)return;const x=E.find(y=>y.id===id);if(!x)return;
